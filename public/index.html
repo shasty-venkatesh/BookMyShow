@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookMyShow Clone - Movie Ticket Booking</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <div class="logo">
+                    <h1>🎬 BookMyShow</h1>
+                </div>
+                <div class="nav-links">
+                    <a href="#" onclick="showPage('movies')">Movies</a>
+                    <a href="#" onclick="showPage('theaters')">Theaters</a>
+                    <a href="#" onclick="showPage('bookings')">My Bookings</a>
+                    <button id="loginBtn" onclick="showPage('login')">Login</button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        <!-- Movies Page -->
+        <div id="moviesPage" class="page active">
+            <h2>Now Showing</h2>
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Search for movies, genres, languages...">
+                <button onclick="searchMovies()">Search</button>
+            </div>
+            <div id="moviesList" class="movies-grid"></div>
+        </div>
+
+        <!-- Movie Details Page -->
+        <div id="movieDetailsPage" class="page">
+            <button onclick="showPage('movies')" class="back-btn">← Back to Movies</button>
+            <div id="movieDetails"></div>
+            <div class="shows-section">
+                <h3>Select Date</h3>
+                <div id="dateSelector" class="date-selector"></div>
+                <h3>Available Shows</h3>
+                <div id="showsList"></div>
+            </div>
+        </div>
+
+        <!-- Seat Selection Page -->
+        <div id="seatSelectionPage" class="page">
+            <button onclick="goBack()" class="back-btn">← Back</button>
+            <div id="showInfo" class="show-info"></div>
+            <div class="screen">SCREEN</div>
+            <div id="seatLayout" class="seat-layout"></div>
+            <div class="legend">
+                <span><span class="seat available"></span> Available</span>
+                <span><span class="seat selected"></span> Selected</span>
+                <span><span class="seat booked"></span> Booked</span>
+            </div>
+            <div id="bookingSummary" class="booking-summary"></div>
+            <button id="confirmBookingBtn" onclick="confirmBooking()" disabled>Confirm Booking</button>
+        </div>
+
+        <!-- Bookings Page -->
+        <div id="bookingsPage" class="page">
+            <h2>My Bookings</h2>
+            <div id="bookingsList"></div>
+        </div>
+
+        <!-- Login Page -->
+        <div id="loginPage" class="page">
+            <div class="auth-container">
+                <h2 id="authTitle">Login</h2>
+                <div id="loginForm">
+                    <input type="email" id="loginEmail" placeholder="Email" required>
+                    <input type="password" id="loginPassword" placeholder="Password" required>
+                    <button onclick="login()">Login</button>
+                    <p>Don't have an account? <a href="#" onclick="toggleAuth()">Register</a></p>
+                </div>
+                <div id="registerForm" style="display: none;">
+                    <input type="text" id="regName" placeholder="Full Name" required>
+                    <input type="email" id="regEmail" placeholder="Email" required>
+                    <input type="password" id="regPassword" placeholder="Password" required>
+                    <input type="tel" id="regPhone" placeholder="Phone Number" required>
+                    <button onclick="register()">Register</button>
+                    <p>Already have an account? <a href="#" onclick="toggleAuth()">Login</a></p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 BookMyShow Clone. Educational Project.</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
